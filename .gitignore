@@ -11,5 +11,6 @@ dist/
 build/
 coverage/
 .claude/settings.local.json
+.claude/vault.local
 .worktrees/
 .loop-logs/

@@ -2,6 +2,16 @@
 
 Esqueleto para projetos desenvolvidos com agentes de código (Claude Code). Traz documentação, critérios de revisão, subagentes, skills, CI e scripts do loop. Não traz código de aplicação nem stack definida.
 
+## Memória entre sessões (Obsidian, opcional)
+
+No Claude Code, rode **`/vault-init <caminho-do-vault>`**. Ele cria a estrutura no vault (preferências, lições, stacks, ideias e uma pasta para o projeto com `status.md`, `decisoes/` e `sessoes/`), liga este repositório ao vault e libera o acesso. A partir daí:
+
+- um hook injeta o status e as decisões recentes no início de **toda sessão**;
+- o agente registra decisões no vault quando elas acontecem;
+- **`/salvar`** faz o checkpoint de fim de sessão e **`/retomar`** continua de onde parou.
+
+O caminho do vault fica em `.claude/vault.local` e `.claude/settings.local.json`, fora do git, porque muda de máquina para máquina. O repositório continua sendo a fonte da verdade do código e do loop (specs, `progress.md`, ADRs); o vault guarda o contexto que atravessa sessões e projetos. O loop em nuvem (GitHub Actions) não enxerga o vault.
+
 ## Como usar em um projeto novo
 
 1. Clique em **Use this template** (ou `gh repo create meu-projeto --template SEU_USUARIO/agent-project-template --private --clone`).
