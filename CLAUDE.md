@@ -29,6 +29,8 @@ PREENCHER: mapa curto das pastas principais.
 5. Nunca faça push direto na `main`, nem `--force`, nem apague branches que não sejam suas.
 6. Nunca coloque segredos no código, nos logs ou nos commits.
 7. Dúvida sobre requisito: pare e registre em `progress.md`. Não invente.
+8. Commits atômicos: uma mudança lógica por commit. PR com no máximo 400 linhas alteradas (sem lockfiles e código gerado); se passar, divida antes de abrir. O CI (`pr-size`) bloqueia acima disso.
+9. Commits e PRs sem Co-Authored-By e sem rodapé "Generated with Claude Code". Tudo sai no nome do dono da máquina; nunca altere `user.name` nem `user.email` do git.
 
 ## Onde está cada coisa
 
