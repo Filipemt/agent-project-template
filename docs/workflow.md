@@ -32,6 +32,7 @@ Qualquer estado pode ir para `blocked`.
 ## Limites
 - No máximo **3 ciclos de correção** por tarefa. Na 4ª falha: `blocked`, com o motivo, e siga para outra tarefa.
 - No máximo **PREENCHER: 3** tarefas em paralelo, e apenas se não dependerem uma da outra nem alterarem os mesmos arquivos.
+- Cada PR de tarefa tem no máximo **400 linhas alteradas** (sem lockfiles). Se a tarefa não couber, marque `blocked` pedindo para ser dividida em `/refine`, em vez de abrir um PR gigante.
 - Se uma tarefa exigir mudar a spec ou um critério de aceite: pare, marque `blocked`. Quem decide é o humano.
 - Se o CI falhar por causa externa ao PR (instabilidade, infraestrutura), tente de novo uma vez. Se repetir, `blocked`.
 

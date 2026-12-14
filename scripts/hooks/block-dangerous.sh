@@ -21,7 +21,7 @@ block() {
 
 case "$cmd" in
   *"git push"*"--force"*|*"git push"*" -f"*) block "push forçado" ;;
-  *"git push"*" main"*|*"git push"*":main"*) block "push direto na main" ;;
+  *"git push"*" main"*|*"git push"*":main"*|*"git push"*" master"*|*"git push"*":master"*) block "push direto na branch principal" ;;
   *"git reset --hard"*) block "git reset --hard" ;;
   *"git clean -fd"*) block "git clean -fd" ;;
   *"rm -rf /"*|*"rm -rf ~"*|*"rm -rf \$HOME"*) block "remoção recursiva ampla" ;;
