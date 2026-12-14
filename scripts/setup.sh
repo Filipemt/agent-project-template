@@ -4,13 +4,14 @@
 # Uso: ./scripts/setup.sh [branch-principal]
 set -euo pipefail
 
-BRANCH="${1:-main}"
+BRANCH="${1:-}"   # vazio = usa a branch padrão do repositório (main, master...)
 
 command -v gh >/dev/null || { echo "Instale o gh CLI: https://cli.github.com" >&2; exit 1; }
 gh auth status >/dev/null 2>&1 || { echo "Rode 'gh auth login' primeiro." >&2; exit 1; }
 
 REPO="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
 VISIBILITY="$(gh repo view --json visibility -q .visibility)"
+[ -n "$BRANCH" ] || BRANCH="$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)"
 echo "Repositório: $REPO ($VISIBILITY)"
 
 echo "==> Merge: squash, auto-merge e apagar branch após o merge"
@@ -35,7 +36,7 @@ else
 fi
 
 echo "==> Labels"
-for l in "feature:0E8A16" "blocked:B60205" "agent:5319E7"; do
+for l in "feature:0E8A16" "blocked:B60205" "agent:5319E7" "size-override:FBCA04"; do
   name="${l%%:*}"; color="${l##*:}"
   gh label create "$name" --color "$color" --force >/dev/null 2>&1 || true
 done
@@ -43,7 +44,7 @@ done
 echo "==> Proteção da branch $BRANCH (CI obrigatório, sem force push)"
 if gh api -X PUT "repos/$REPO/branches/$BRANCH/protection" --input - >/dev/null 2>&1 <<EOF
 {
-  "required_status_checks": { "strict": true, "contexts": ["ci"] },
+  "required_status_checks": { "strict": true, "contexts": ["ci", "pr-size"] },
   "enforce_admins": false,
   "required_pull_request_reviews": null,
   "restrictions": null,

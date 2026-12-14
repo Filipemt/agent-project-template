@@ -1,0 +1,38 @@
+name: PR size
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+env:
+  MAX_LINES: 400
+
+jobs:
+  pr-size:
+    # PRs de integração (feature/* -> main) agregam várias tarefas e ficam de fora.
+    # Para liberar um PR específico, use o label "size-override".
+    if: ${{ !startsWith(github.head_ref, 'feature/') && !contains(github.event.pull_request.labels.*.name, 'size-override') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Contar linhas alteradas (sem lockfiles e código gerado)
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=1000 >/dev/null 2>&1 || true
+          TOTAL=$(git diff --numstat "origin/${{ github.base_ref }}...HEAD" -- . \
+            ':(exclude)*.lock' ':(exclude)package-lock.json' ':(exclude)pnpm-lock.yaml' \
+            ':(exclude)yarn.lock' ':(exclude)poetry.lock' ':(exclude)Cargo.lock' \
+            ':(exclude)go.sum' ':(exclude)*.min.js' ':(exclude)*.snap' ':(exclude)dist/**' \
+            ':(exclude)build/**' ':(exclude)**/generated/**' \
+            | awk '$1 != "-" { s += $1 + $2 } END { print s + 0 }')
+          echo "Linhas alteradas: $TOTAL (limite: $MAX_LINES)"
+          if [ "$TOTAL" -gt "$MAX_LINES" ]; then
+            echo "::error::PR com $TOTAL linhas alteradas, acima do limite de $MAX_LINES. Divida em PRs menores (ou use o label size-override com justificativa)."
+            exit 1
+          fi
