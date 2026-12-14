@@ -1,0 +1,41 @@
+name: Claude Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+# Evita revisões sobrepostas no mesmo PR
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR: ${{ github.event.pull_request.number }}
+
+            Revise este pull request.
+            1. Leia docs/review-criteria.md, docs/security.md, docs/conventions.md e a spec/tarefa citadas na descrição do PR.
+            2. Avalie o diff contra esses critérios, sem editar arquivos.
+            3. Comente achados diretamente nas linhas do diff e publique um comentário final.
+            4. A primeira linha do comentário final deve ser APROVADO ou MUDANÇAS NECESSÁRIAS.
+            Seja objetivo: só problemas reais, sem elogios.
+          claude_args: |
+            --max-turns 12

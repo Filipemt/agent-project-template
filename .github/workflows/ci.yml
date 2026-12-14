@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, "feature/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # PREENCHER no /kickoff: adicione o setup da stack, por exemplo:
+      # - uses: actions/setup-node@v4
+      #   with: { node-version: 22, cache: npm }
+      # - uses: actions/setup-python@v5
+      #   with: { python-version: "3.12", cache: pip }
+      # - uses: actions/setup-java@v4
+      #   with: { distribution: temurin, java-version: 21, cache: maven }
+
+      - name: Rodar scripts/ci.sh
+        run: ./scripts/ci.sh

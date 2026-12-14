@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
+dist/
+build/
+coverage/
+.claude/settings.local.json
+.worktrees/
+.loop-logs/
