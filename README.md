@@ -2,6 +2,10 @@
 
 Esqueleto para projetos desenvolvidos com agentes de código (Claude Code). Traz documentação, critérios de revisão, subagentes, skills, CI e scripts do loop. Não traz código de aplicação nem stack definida.
 
+## Uma vez por máquina
+
+Rode `./scripts/install-global-config.sh`. Ele configura suas preferências globais do Claude Code (`~/.claude/`): sem Co-Authored-By nos commits e PRs, commits atômicos, PRs de até 400 linhas e tudo no seu nome. É seguro rodar de novo: faz backup e não duplica nada.
+
 ## Como usar em um projeto novo
 
 1. Clique em **Use this template** (ou `gh repo create meu-projeto --template SEU_USUARIO/agent-project-template --private --clone`).
