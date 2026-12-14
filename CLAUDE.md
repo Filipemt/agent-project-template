@@ -26,7 +26,7 @@ PREENCHER: mapa curto das pastas principais.
 2. Siga `docs/conventions.md`, `docs/security.md` e `docs/testing-guidelines.md`.
 3. Uma tarefa por vez. Não faça mudanças fora do escopo da tarefa.
 4. Nunca altere testes para fazê-los passar. Se um teste parece errado, registre em `progress.md` e marque a tarefa como `blocked`.
-5. Nunca faça push direto na `main`, nem `--force`, nem apague branches que não sejam suas.
+5. Nunca faça push direto na branch principal (`main` ou `master`), nem `--force`, nem apague branches que não sejam suas.
 6. Nunca coloque segredos no código, nos logs ou nos commits.
 7. Dúvida sobre requisito: pare e registre em `progress.md`. Não invente.
 8. Commits atômicos: uma mudança lógica por commit. PR com no máximo 400 linhas alteradas (sem lockfiles e código gerado); se passar, divida antes de abrir. O CI (`pr-size`) bloqueia acima disso.
