@@ -32,6 +32,17 @@ PREENCHER: mapa curto das pastas principais.
 8. Commits atômicos: uma mudança lógica por commit. PR com no máximo 400 linhas alteradas (sem lockfiles e código gerado); se passar, divida antes de abrir. O CI (`pr-size`) bloqueia acima disso.
 9. Commits e PRs sem Co-Authored-By e sem rodapé "Generated with Claude Code". Tudo sai no nome do dono da máquina; nunca altere `user.name` nem `user.email` do git.
 
+## Memória no vault do Obsidian
+
+Se existir `.claude/vault.local` (traz `VAULT` e `PROJECT`; não vai para o git), o projeto está ligado a um vault. Um hook já injeta o `status.md` e as decisões recentes no início da sessão.
+
+- Registre cada **decisão relevante na hora em que for tomada**, e não só no fim: `<VAULT>/projetos/<PROJECT>/decisoes/AAAA-MM-DD-titulo.md`, usando `<VAULT>/_modelos/decisao.md`. Uma decisão por nota.
+- Decisão que afeta a arquitetura do código também vira ADR em `docs/decisions/` (o repositório é a fonte da verdade do código); a nota do vault aponta para o ADR.
+- Ao encerrar um marco ou a sessão, use `/salvar`. Para continuar de onde parou, `/retomar`.
+- Se o repositório e o vault divergirem, vale o repositório. Corrija o vault.
+- Nunca grave segredos nem dados pessoais no vault. Não edite notas escritas à mão pelo dono; só acrescente.
+- Sem `.claude/vault.local`, ignore esta seção. Para ligar um vault: `/vault-init <caminho>`.
+
 ## Onde está cada coisa
 
 - Regras de revisão: `docs/review-criteria.md`
